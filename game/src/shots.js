@@ -66,8 +66,19 @@ function stagePlay(world) {
   const carrier = world.ball.owner;
   if (carrier && carrier.team === 'home') {
     if (doPass(world)) {
-      // Catch the ball still travelling between passer and receiver.
-      for (let i = 0; i < 6; i++) simStep(world);
+      // Catch the ball mid-flight, roughly halfway between passer and
+      // receiver, so the pass reads clearly in the frame.
+      const target = world.ball.passTarget;
+      const sx = world.ball.x;
+      const sy = world.ball.y;
+      const tx = target ? target.x : sx;
+      const ty = target ? target.y : sy;
+      const total = Math.hypot(tx - sx, ty - sy);
+      for (let i = 0; i < 40; i++) {
+        simStep(world);
+        const covered = Math.hypot(world.ball.x - sx, world.ball.y - sy);
+        if (covered >= total * 0.45 || world.ball.owner) break;
+      }
     }
   }
   // Make sure the controlled player shows a stamina bar mid-sprint.

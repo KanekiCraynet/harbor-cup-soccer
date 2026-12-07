@@ -1,4 +1,4 @@
-// Harbor Cup Soccer — page shell: canvas, status line, module loader.
+<!-- Harbor Cup Soccer — page shell: canvas, status line, module loader. -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harbor Cup Soccer</title>
 <style>
-  html, body { margin: 0; padding: 0; background: #0b1526; height: 100%; }
+  html, body { margin: 0; padding: 0; background: #0b1526; height: 100%; overflow: hidden; }
   body { display: flex; flex-direction: column; align-items: center; justify-content: center;
          font-family: system-ui, sans-serif; color: #e2e8f0; }
-  #game { width: min(1280px, 100vw); aspect-ratio: 1280 / 800; display: block;
+  #game { width: min(1280px, 100vw, calc((100vh - 30px) * 1.6)); aspect-ratio: 1280 / 800; display: block;
           background: #14532d; border-radius: 6px; }
   #status { margin-top: 8px; font-size: 14px; color: #94a3b8; text-align: center; }
 </style>
